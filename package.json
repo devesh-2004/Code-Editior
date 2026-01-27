@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev:frontend": "next dev ./client",
+    "dev:frontend": "node init && next dev ./client",
     "watch:backend": "tsc -w -p ./server/tsconfig.json",
-    "start:backend:dev": "nodemon --watch dist/server --exec \"node dist/server/index.js\"",
-    "dev:backend": "npm-run-all -p watch:backend start:backend:dev",
-    "build:backend": "tsc --project ./server/tsconfig.json",
-    "start:backend": "node dist/server/index.js",
-    "dev": "npm-run-all -p dev:frontend dev:backend"
+    "start:backend:dev": "node init && nodemon --watch dist/server --exec \"node dist/server/index.js\"",
+    "dev:backend": "node init && npm-run-all -p watch:backend start:backend:dev",
+    "build:backend": "node init && tsc --project ./server/tsconfig.json",
+    "start:backend": "node init && node dist/server/index.js",
+    "dev": "node init && npm-run-all -p dev:frontend dev:backend"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
